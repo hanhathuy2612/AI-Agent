@@ -122,10 +122,12 @@ async def get_plan(plan_id: str) -> Optional[Dict[str, Any]]:
         )
     if not row:
         return None
+    profile = row["profile"]
+    plan_val = row["plan"]
     return {
         "id": str(row["id"]),
         "title": row["title"] or "",
-        "profile": dict(row["profile"]),
-        "plan": dict(row["plan"]),
+        "profile": profile if isinstance(profile, dict) else json.loads(profile),
+        "plan": plan_val if isinstance(plan_val, dict) else json.loads(plan_val),
         "created_at": row["created_at"].isoformat() if row["created_at"] else None,
     }
