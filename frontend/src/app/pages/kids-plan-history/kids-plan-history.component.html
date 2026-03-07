@@ -1,0 +1,69 @@
+<section class="history">
+  <header class="history__header">
+    <h2>Lịch sử kế hoạch</h2>
+    <p>Các kế hoạch Kids đã lưu trên máy chủ. Bấm <strong>Khôi phục</strong> để mở lại.</p>
+    <div class="history__actions">
+      <button type="button" class="btn btn--secondary" (click)="goToPlanner()">
+        ← Tạo kế hoạch mới
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" (click)="load()">
+        Làm mới
+      </button>
+    </div>
+  </header>
+
+  <div class="history__body">
+    @if (loading()) {
+      <div class="history__loading card">
+        <span class="spinner spinner--lg"></span>
+        <p>Đang tải danh sách…</p>
+      </div>
+    } @else if (error(); as err) {
+      <div class="error-card card">
+        <span class="error-card__icon">⚠️</span>
+        <p class="error-card__msg">{{ err }}</p>
+        <button type="button" class="btn btn--secondary" (click)="load()">Thử lại</button>
+      </div>
+    } @else if (items().length === 0) {
+      <div class="empty-state card">
+        <span class="empty-state__icon">📋</span>
+        <p>Chưa có kế hoạch nào được lưu.</p>
+        <p class="empty-state__sub">
+          Tạo kế hoạch ở mục <strong>Kids</strong> rồi bấm <strong>Lưu vào máy chủ</strong>.
+        </p>
+        <button type="button" class="btn btn--primary" (click)="goToPlanner()">
+          Tạo kế hoạch mới
+        </button>
+      </div>
+    } @else {
+      <div class="history__list card">
+        <table class="history__table">
+          <thead>
+            <tr>
+              <th>Tiêu đề</th>
+              <th>Ngày lưu</th>
+              <th class="history__col-actions">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of items(); track item.id) {
+              <tr>
+                <td class="history__title">{{ item.title || 'Kế hoạch' }}</td>
+                <td class="history__date">{{ formatDate(item.created_at) }}</td>
+                <td class="history__actions-cell">
+                  <button
+                    type="button"
+                    class="btn btn--primary btn--sm"
+                    (click)="restore(item.id)"
+                  >
+                    Khôi phục
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

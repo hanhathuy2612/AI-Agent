@@ -7,6 +7,11 @@
 
 .shell__header {
   margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 
   h1 {
     margin: 0 0 0.25rem;
@@ -17,6 +22,11 @@
     margin: 0;
     color: var(--muted-color);
   }
+}
+
+.shell__header-actions {
+  display: flex;
+  gap: 0.5rem;
 }
 
 .shell__content {
@@ -42,7 +52,7 @@
   border-radius: 0.75rem;
   border: 1px solid var(--border-color);
   padding: 1.25rem 1.5rem;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--card-shadow);
 }
 
 .card--input h2,
@@ -60,26 +70,11 @@ textarea {
   padding: 0.75rem;
   border-radius: 0.5rem;
   border: 1px solid var(--border-color);
-  background: #020617;
+  background: var(--bg-gradient-mid);
   color: var(--text-color);
   font-family:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
-}
-
-button {
-  padding: 0.6rem 1.4rem;
-  border-radius: 999px;
-  border: none;
-  background: linear-gradient(135deg, var(--accent-color), var(--accent-soft));
-  color: #0b1120;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-button[disabled] {
-  opacity: 0.6;
-  cursor: default;
 }
 
 .hint {
@@ -88,7 +83,7 @@ button[disabled] {
   color: var(--muted-color);
 
   code {
-    background: #020617;
+    background: var(--bg-gradient-mid);
     padding: 0.1rem 0.3rem;
     border-radius: 0.25rem;
   }
@@ -125,8 +120,8 @@ button[disabled] {
 .event {
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
-  border: 1px solid #1f2937;
-  background: #020617;
+  border: 1px solid var(--border-color);
+  background: var(--bg-gradient-mid);
   font-size: 0.85rem;
 }
 
@@ -146,7 +141,7 @@ button[disabled] {
   font-size: 0.68rem;
   padding: 0.05rem 0.4rem;
   border-radius: 999px;
-  border: 1px solid #1f2937;
+  border: 1px solid var(--border-color);
 }
 
 .event__time {
@@ -160,24 +155,24 @@ button[disabled] {
 }
 
 .event--planner {
-  border-color: #60a5fa;
+  border-color: var(--event-planner-border);
 }
 
 .event--code {
-  border-color: #4ade80;
+  border-color: var(--event-code-border);
 }
 
 .event--review {
-  border-color: #fbbf24;
+  border-color: var(--event-review-border);
 }
 
 .event--critic {
-  border-color: #a855f7;
+  border-color: var(--event-critic-border);
 }
 
 .event--error {
   border-color: var(--danger-color);
-  background: linear-gradient(135deg, #1f2937, #450a0a);
+  background: linear-gradient(135deg, var(--event-error-bg-start), var(--event-error-bg-end));
 }
 
 .empty {
@@ -191,4 +186,3 @@ button[disabled] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-

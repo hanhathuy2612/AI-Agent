@@ -1,0 +1,467 @@
+// Kids-plan specific layout & blocks. All colors from :root (styles.scss).
+// Form fields, loading, error, empty, filter bar, badges use shared styles.
+
+.kids {
+  margin-top: 2rem;
+
+  &__header {
+    margin-bottom: 1.5rem;
+
+    h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted-color);
+    }
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+    gap: 1.5rem;
+    align-items: start;
+
+    @media (max-width: 800px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__form {
+    // form container; fields use .form-fields from shared
+  }
+
+  &__results {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  // ── Strategy cards (kids-specific) ─────────────────────────────────────────
+
+  &__strategy-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__strategy-card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+
+    &:hover {
+      border-color: var(--accent-border-hover);
+      box-shadow: var(--shadow-strong);
+    }
+
+    &--expanded {
+      border-color: var(--accent-border-strong);
+    }
+  }
+
+  &__strategy-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    background: var(--surface-overlay);
+  }
+
+  &__strategy-id {
+    flex-shrink: 0;
+    background: var(--accent-bg-subtle);
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    border: 1px solid var(--accent-border-subtle);
+    margin-top: 0.1rem;
+  }
+
+  &__strategy-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  &__strategy-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  &__strategy-msg {
+    font-size: 0.78rem;
+    color: var(--muted-color);
+    line-height: 1.4;
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    color: var(--muted-color);
+    display: inline-block;
+    transition: transform 0.2s;
+    line-height: 1;
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__strategy-body {
+    padding: 0.75rem 1rem;
+    background: var(--surface-deep);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  &__strategy-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.83rem;
+    color: var(--text-color);
+    line-height: 1.5;
+  }
+
+  &__label {
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-color);
+  }
+
+  &__pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.15rem;
+  }
+
+  &__pillar {
+    border-left: 2px solid var(--accent-pillar-border);
+    padding-left: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.8rem;
+
+    strong {
+      color: var(--text-color);
+      font-weight: 600;
+    }
+    span {
+      color: var(--muted-color);
+    }
+  }
+
+  &__angles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.25rem;
+  }
+
+  &__angle-badge {
+    background: var(--angle-badge-bg);
+    color: var(--angle-badge-fg);
+    font-size: 0.71rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+  }
+
+  // ── Calendar (kids-specific) ───────────────────────────────────────────────
+
+  &__calendar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+
+    select {
+      background: var(--surface-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.3rem 0.5rem;
+      font-size: 0.82rem;
+      max-width: 280px;
+      option {
+        background: var(--option-bg);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: var(--accent-color);
+      }
+    }
+  }
+
+  &__table-wrapper {
+    max-height: 420px;
+    overflow: auto;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+    }
+
+    th,
+    td {
+      padding: 0.4rem 0.6rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      background: var(--surface-table-head);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-color);
+    }
+
+    tr:hover td {
+      background: var(--surface-hover);
+    }
+  }
+
+  &__day-cell {
+    font-weight: 700;
+    color: var(--muted-color);
+    text-align: center;
+    width: 44px;
+    font-size: 0.75rem;
+  }
+
+  &__no-results {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--muted-color);
+    font-size: 0.82rem;
+    margin: 0;
+  }
+
+  &__actions-col {
+    width: 1%;
+    white-space: nowrap;
+  }
+
+  &__actions-cell {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  &__save-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__save-bar-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__save-bar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__save-ok {
+    font-size: 0.82rem;
+    color: var(--success-color, #0ea5e9);
+  }
+
+  &__saved-at {
+    font-size: 0.8rem;
+    color: var(--muted-color);
+  }
+
+  &__restore {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__restore-section {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+  }
+
+  &__restore-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  &__saved-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__saved-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__saved-item-title {
+    font-weight: 500;
+    min-width: 120px;
+  }
+
+  // ── Modal (Khung bài / Viết bài) ──────────────────────────────────────────
+}
+
+.kids-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg, rgba(0, 0, 0, 0.5));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.kids-modal {
+  max-width: 640px;
+  width: 100%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-gradient-mid);
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--muted-color);
+    padding: 0 0.25rem;
+
+    &:hover {
+      color: var(--text-color);
+    }
+  }
+
+  &__body {
+    padding: 1rem;
+    overflow: auto;
+    flex: 1;
+  }
+
+  &__error {
+    color: var(--error-color);
+    margin: 0 0 0.75rem;
+    font-size: 0.88rem;
+  }
+
+  &__templates,
+  &__drafts {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__template,
+  &__draft {
+    padding: 0.85rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+
+    h4 {
+      margin: 0 0 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  }
+
+  &__hook {
+    margin: 0.35rem 0;
+  }
+
+  &__points {
+    margin: 0.35rem 0;
+    padding-left: 1.2rem;
+  }
+
+  &__tags {
+    margin: 0.5rem 0 0;
+    font-size: 0.8rem;
+    color: var(--muted-color);
+    word-break: break-word;
+  }
+
+  &__body-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0.5rem 0 0;
+  }
+}

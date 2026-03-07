@@ -1,0 +1,6 @@
+// Shared UI styles – form fields, buttons, loading, empty, error, filter bar, badges.
+// Import once in styles.scss.
+
+@use 'form-fields';
+@use 'buttons';
+@use 'ui-common';

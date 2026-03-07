@@ -1,78 +1,26 @@
 <main class="shell">
   <header class="shell__header">
-    <h1>AI Agent Orchestrator</h1>
-    <p>Run multi-agent code generation and watch each step in realtime.</p>
+    <h1>Tạo chiến lược nội dung Marketing</h1>
+    <p>Nhập thông tin trung tâm để sinh chiến lược và lịch nội dung 30 ngày.</p>
+
+    <div class="shell__header-actions" role="navigation" aria-label="Menu chính">
+      <button type="button" class="btn btn--primary" (click)="onKidsContentPlanner()">Kids</button>
+      <button type="button" class="btn btn--secondary" (click)="onPlanHistory()">
+        Lịch sử kế hoạch
+      </button>
+      <!-- <button type="button" class="btn btn--secondary" (click)="onAdultContentPlanner()">
+        Người đi làm
+      </button> -->
+    </div>
   </header>
 
   <section class="shell__content">
-    <div class="layout">
-      <section class="layout__left">
-        <div class="card card--input">
-          <h2>New request</h2>
-          <label for="request">User request</label>
-          <textarea
-            id="request"
-            [ngModel]="userRequest()"
-            (ngModelChange)="userRequest.set($event)"
-            rows="8"
-            placeholder="Describe what you want the agents to build..."
-          ></textarea>
-
-          <button (click)="runJob()" [disabled]="isSubmitting()">
-            {{ isSubmitting() ? 'Running…' : 'Run agents' }}
-          </button>
-
-          @if (errorMessage(); as err) {
-            <p class="error">
-              {{ err }}
-            </p>
-          }
-        </div>
-      </section>
-
-      <section class="layout__right">
-        <div class="card card--events">
-          <header class="card__header">
-            <h2>Agent timeline</h2>
-            @if (currentJobId(); as id) {
-              <span class="badge"> Job: {{ id }} </span>
-            }
-          </header>
-
-          @if (hasEvents()) {
-            <div class="events">
-              @for (e of events(); track e.timestamp) {
-                <!-- Hide critic log messages for better readability -->
-                @if (!(e.step === 'critic' && e.phase === 'log')) {
-                  <div class="event" [ngClass]="['event--' + e.step, 'event--' + e.phase]">
-                    <div class="event__meta">
-                      <span class="event__step">{{ e.step | uppercase }}</span>
-                      <span class="event__phase">{{ e.phase }}</span>
-                      <span class="event__time">{{ e.timestamp | date: 'HH:mm:ss' }}</span>
-                    </div>
-                    <div class="event__message">
-                      {{ e.message }}
-                    </div>
-                  </div>
-                }
-              }
-            </div>
-          } @else {
-            <p class="empty">Run a job to see live agent events here.</p>
-          }
-        </div>
-
-        @if (criticOutput()) {
-          <div class="card card--events" style="margin-top: 1rem">
-            <header class="card__header">
-              <h2>Critic output (streaming)</h2>
-            </header>
-            <pre class="events events--critic"
-              >{{ criticOutput() }}
-            </pre>
-          </div>
-        }
-      </section>
-    </div>
+    @if (appState.getActiveTab() === 'kids-content-planner') {
+      <app-kids-plan></app-kids-plan>
+    } @else if (appState.getActiveTab() === 'kids-plan-history') {
+      <app-kids-plan-history></app-kids-plan-history>
+    } @else if (appState.getActiveTab() === 'adult-content-planner') {
+      <p>Adult content planner</p>
+    }
   </section>
 </main>

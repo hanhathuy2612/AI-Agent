@@ -1,0 +1,405 @@
+<section class="kids">
+  <header class="kids__header">
+    <h2>Kids Content Planner</h2>
+    <p>Nhập thông tin trung tâm để sinh chiến lược và lịch nội dung 30 ngày.</p>
+  </header>
+
+  <div class="kids__layout">
+    <!-- ── FORM PANEL ──────────────────────────────────────────── -->
+    <div class="kids__form card">
+      <form (submit)="onSubmit($event)" class="form-fields">
+        <app-form-field
+          label="Địa điểm"
+          forId="kp-location"
+          [required]="true"
+          [showError]="kidsForm.location().touched() && kidsForm.location().invalid()"
+          [errorText]="
+            kidsForm.location().errors()[0]?.message ?? 'Vui lòng nhập địa điểm trung tâm'
+          "
+        >
+          <input
+            id="kp-location"
+            type="text"
+            [formField]="kidsForm.location"
+            placeholder="Ví dụ: Hải Phòng, TP.HCM"
+            autocomplete="off"
+          />
+        </app-form-field>
+
+        <app-form-field label="Nhóm tuổi chính" forId="kp-subNiche">
+          <select id="kp-subNiche" [formField]="kidsForm.subNiche">
+            <option value="kindergarten">🌱 Mầm non (3–6 tuổi)</option>
+            <option value="primary">📚 Tiểu học (6–11 tuổi)</option>
+            <option value="teen">🎓 Thiếu niên (12–15 tuổi)</option>
+          </select>
+        </app-form-field>
+
+        <app-form-field label="Mục tiêu chính" forId="kp-mainGoal">
+          <select id="kp-mainGoal" [formField]="kidsForm.mainGoal">
+            <option value="new_enrollments">🚀 Tuyển sinh khoá mới</option>
+            <option value="fill_existing_classes">📈 Lấp đầy lớp hiện tại</option>
+            <option value="retention_upsell">🔄 Giữ chân &amp; upsell</option>
+          </select>
+        </app-form-field>
+
+        <div class="form-field-row">
+          <app-form-field label="Số lớp hiện có" forId="kp-classes">
+            <input id="kp-classes" type="number" [formField]="kidsForm.currentClasses" />
+          </app-form-field>
+          <app-form-field label="Sĩ số TB/lớp" forId="kp-students">
+            <input id="kp-students" type="number" [formField]="kidsForm.avgStudentsPerClass" />
+          </app-form-field>
+        </div>
+
+        <app-form-field label="Mức cạnh tranh" forId="kp-competition">
+          <select id="kp-competition" [formField]="kidsForm.competitionLevel">
+            <option value="low">Thấp – ít trung tâm cùng khu vực</option>
+            <option value="medium">Trung bình</option>
+            <option value="high">Cao – nhiều đối thủ mạnh</option>
+          </select>
+        </app-form-field>
+
+        <app-form-field
+          label="Điểm khác biệt (USP)"
+          forId="kp-usp"
+          [optional]="true"
+          hint="Điều gì làm trung tâm bạn nổi bật?"
+        >
+          <input
+            id="kp-usp"
+            type="text"
+            [formField]="kidsForm.usp"
+            placeholder="Ví dụ: Sĩ số nhỏ, chú trọng kỹ năng nói"
+          />
+        </app-form-field>
+
+        <app-form-field label="Mức học phí" forId="kp-pricing">
+          <select id="kp-pricing" [formField]="kidsForm.pricingLevel">
+            <option value="low">Thấp – phù hợp đại trà</option>
+            <option value="medium">Trung bình</option>
+            <option value="high">Cao – phân khúc premium</option>
+          </select>
+        </app-form-field>
+
+        <app-form-field label="Giai đoạn thương hiệu" forId="kp-brand">
+          <select id="kp-brand" [formField]="kidsForm.brandStage">
+            <option value="new">Mới – chưa nhiều người biết</option>
+            <option value="growing">Đang phát triển</option>
+            <option value="established">Đã ổn định – thương hiệu vững</option>
+          </select>
+        </app-form-field>
+
+        <app-form-field label="Giọng điệu nội dung" forId="kp-tone">
+          <select id="kp-tone" [formField]="kidsForm.tone">
+            <option value="friendly">😊 Thân thiện – gần gũi, vui vẻ</option>
+            <option value="parent_focus">🤝 Hướng phụ huynh – chuyên nghiệp</option>
+            <option value="teacher_voice">👩‍🏫 Giọng cô giáo – ấm áp, chân thành</option>
+          </select>
+        </app-form-field>
+
+        <button type="submit" class="btn btn--primary" [disabled]="isLoading() || kidsForm().invalid()">
+          @if (isLoading()) {
+            <span class="spinner"></span>
+            Đang xử lý…
+          } @else {
+            ✨ Sinh chiến lược Kids
+          }
+        </button>
+      </form>
+    </div>
+
+    <!-- ── RESULTS PANEL ───────────────────────────────────────── -->
+    <div class="kids__results">
+      @if (isLoading()) {
+        <div class="loading-state card">
+          <span class="spinner spinner--lg"></span>
+          <p class="loading-state__step">{{ loadingStep() }}</p>
+          <p class="loading-state__sub">Quá trình này thường mất 30–60 giây…</p>
+          <div class="loading-dots"><span></span><span></span><span></span></div>
+        </div>
+      } @else if (errorMessage(); as err) {
+        <div class="error-card card">
+          <span class="error-card__icon">⚠️</span>
+          <p class="error-card__msg">{{ err }}</p>
+          <button type="button" class="btn btn--danger" (click)="runPlanRequest()">↺ Thử lại</button>
+        </div>
+      } @else if (plan(); as p) {
+        <div class="kids__save-bar card">
+          <div class="kids__save-bar-left">
+            <button type="button" class="btn btn--primary btn--sm" (click)="savePlanToServer()">
+              🗄️ Lưu vào máy chủ
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" (click)="savePlanToBrowser()">
+              💾 Lưu vào trình duyệt
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" (click)="downloadPlanJson()">
+              📥 Tải kế hoạch JSON
+            </button>
+            @if (selectedCalendar(); as cal) {
+              <button type="button" class="btn btn--secondary btn--sm" (click)="downloadCalendarCsv()">
+                📋 Tải lịch CSV
+              </button>
+            }
+          </div>
+          <div class="kids__save-bar-right">
+            @if (saveToServerSuccess(); as msg) {
+              <span class="kids__save-ok">{{ msg }}</span>
+            }
+            @if (savedAt(); as at) {
+              <span class="kids__saved-at">Trình duyệt: {{ formatSavedAt(at) }}</span>
+            }
+          </div>
+        </div>
+        @if (saveToServerError(); as err) {
+          <p class="kids__error">{{ err }}</p>
+        }
+
+        <div class="card">
+          <h3 class="section-title">
+            🎯 Chiến lược gợi ý
+            <span class="count-badge">{{ p.strategies.length }} options</span>
+          </h3>
+
+          <div class="kids__strategy-list">
+            @for (s of p.strategies; track s.id) {
+              <div
+                class="kids__strategy-card"
+                [class.kids__strategy-card--expanded]="expandedStrategyId() === s.id"
+                (click)="toggleStrategy(s.id)"
+              >
+                <div class="kids__strategy-header">
+                  <span class="kids__strategy-id">{{ s.id }}</span>
+                  <div class="kids__strategy-meta">
+                    <strong class="kids__strategy-name">{{ s.name }}</strong>
+                    <span class="kids__strategy-msg">{{ s.core_message }}</span>
+                  </div>
+                  <span
+                    class="kids__chevron"
+                    [class.kids__chevron--open]="expandedStrategyId() === s.id"
+                    >▾</span
+                  >
+                </div>
+
+                @if (expandedStrategyId() === s.id) {
+                  <div class="kids__strategy-body">
+                    <div class="kids__strategy-field">
+                      <span class="kids__label">Phụ huynh trọng tâm</span>
+                      <span>{{ s.target_parent }}</span>
+                    </div>
+
+                    <div class="kids__strategy-field">
+                      <span class="kids__label">Trụ cột nội dung</span>
+                      <div class="kids__pillars">
+                        @for (pillar of s.pillars; track pillar.name) {
+                          <div class="kids__pillar">
+                            <strong>{{ pillar.name }}</strong>
+                            <span>{{ pillar.description }}</span>
+                            <div class="kids__angles">
+                              @for (angle of pillar.angles; track $index) {
+                                <span class="kids__angle-badge">{{ angle }}</span>
+                              }
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        @if (selectedCalendar(); as cal) {
+          <div class="card">
+            <div class="kids__calendar-top">
+              <h3 class="section-title">📅 Lịch 30 ngày</h3>
+              <select
+                [value]="selectedCalendarId()"
+                (change)="selectCalendar($any($event.target).value)"
+              >
+                @for (c of calendars(); track c.id) {
+                  <option [value]="c.id">{{ c.label }} ({{ c.posts_per_week }} bài/tuần)</option>
+                }
+              </select>
+            </div>
+
+            <div class="filter-bar">
+              <span class="filter-bar__label">Lọc:</span>
+              <button
+                type="button"
+                class="filter-bar__btn"
+                [class.filter-bar__btn--active]="!contentTypeFilter()"
+                (click)="setContentTypeFilter('')"
+              >
+                Tất cả ({{ cal.days.length }})
+              </button>
+              @for (type of availableContentTypes(); track type) {
+                <button
+                  type="button"
+                  class="filter-bar__btn"
+                  [class.filter-bar__btn--active]="contentTypeFilter() === type"
+                  (click)="setContentTypeFilter(type)"
+                >
+                  {{ type }}
+                </button>
+              }
+            </div>
+
+            <div class="kids__table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ngày</th>
+                    <th>Loại bài</th>
+                    <th>Pillar</th>
+                    <th>Mục tiêu</th>
+                    <th>Gợi ý nội dung</th>
+                    <th class="kids__actions-col">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (d of filteredDays(); track d.day) {
+                    <tr>
+                      <td class="kids__day-cell">{{ d.day }}</td>
+                      <td>
+                        <span class="type-badge type-badge--{{ contentTypeColor(d.content_type) }}">
+                          {{ d.content_type }}
+                        </span>
+                      </td>
+                      <td>{{ d.pillar }}</td>
+                      <td>{{ d.objective }}</td>
+                      <td>{{ d.idea }}</td>
+                      <td class="kids__actions-cell">
+                        <button
+                          type="button"
+                          class="btn btn--secondary btn--sm"
+                          (click)="openTemplates(d); $event.stopPropagation()"
+                        >
+                          Khung bài
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn--primary btn--sm"
+                          (click)="openDrafts(d); $event.stopPropagation()"
+                        >
+                          Viết bài
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+
+              @if (filteredDays().length === 0) {
+                <p class="kids__no-results">Không có bài nào khớp với bộ lọc.</p>
+              }
+            </div>
+          </div>
+        }
+      } @else {
+        <div class="empty-state">
+          <span class="empty-state__icon">📋</span>
+          <p>Chưa có kế hoạch nào.</p>
+          <p class="empty-state__sub">
+            Điền form bên trái và bấm <strong>"Sinh chiến lược Kids"</strong> để bắt đầu.
+          </p>
+          @if (savedPlansFromServer().length) {
+            <div class="kids__restore-section card">
+              <h4 class="kids__restore-title">Kế hoạch đã lưu trên máy chủ</h4>
+              @if (loadingSavedList()) {
+                <p class="kids__saved-at">Đang tải…</p>
+              } @else {
+                <ul class="kids__saved-list">
+                  @for (item of savedPlansFromServer(); track item.id) {
+                    <li class="kids__saved-item">
+                      <span class="kids__saved-item-title">{{ item.title }}</span>
+                      @if (item.created_at) {
+                        <span class="kids__saved-at">{{ formatSavedAt(item.created_at) }}</span>
+                      }
+                      <button type="button" class="btn btn--secondary btn--sm" (click)="restorePlanFromServer(item.id)">
+                        Khôi phục
+                      </button>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+          }
+          @if (savedAt(); as at) {
+            <div class="kids__restore">
+              <span class="kids__saved-at">Kế hoạch đã lưu trên trình duyệt ({{ formatSavedAt(at) }}).</span>
+              <button type="button" class="btn btn--secondary" (click)="restorePlanFromBrowser()">
+                Khôi phục từ trình duyệt
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Modal: Khung bài / Viết bài -->
+  @if (modalOpen()) {
+    <div class="kids-modal-overlay" (click)="closeModal()">
+      <div class="kids-modal card" (click)="$event.stopPropagation()">
+        <div class="kids-modal__header">
+          @if (modalMode() === 'templates') {
+            <h3>Khung bài – Ngày {{ modalDayEntry()?.day }}</h3>
+          } @else if (modalMode() === 'drafts') {
+            <h3>Bài viết – Ngày {{ modalDayEntry()?.day }}</h3>
+          }
+          <button type="button" class="kids-modal__close" (click)="closeModal()" aria-label="Đóng">×</button>
+        </div>
+
+        <div class="kids-modal__body">
+          @if (modalLoading()) {
+            <div class="loading-state">
+              <span class="spinner"></span>
+              <p>Đang tạo nội dung…</p>
+            </div>
+          } @else if (modalError()) {
+            <p class="kids-modal__error">{{ modalError() }}</p>
+            <button type="button" class="btn btn--secondary" (click)="closeModal()">Đóng</button>
+          } @else if (modalMode() === 'templates' && modalTemplates(); as templates) {
+            <div class="kids-modal__templates">
+              @for (t of templates; track t.id) {
+                <div class="kids-modal__template card">
+                  <h4>{{ t.version_label }}</h4>
+                  <p class="kids-modal__hook"><strong>Hook:</strong> {{ t.hook }}</p>
+                  <ul class="kids-modal__points">
+                    @for (point of t.main_points; track point) {
+                      <li>{{ point }}</li>
+                    }
+                  </ul>
+                  <p><strong>CTA:</strong> {{ t.cta }}</p>
+                  <p><strong>Visual:</strong> {{ t.visual_idea }}</p>
+                  <p class="kids-modal__tags">{{ t.hashtags.join(' ') }}</p>
+                  <button
+                    type="button"
+                    class="btn btn--primary btn--sm"
+                    (click)="openDrafts(modalDayEntry()!, t)"
+                  >
+                    Viết bài từ khung này
+                  </button>
+                </div>
+              }
+            </div>
+          } @else if (modalMode() === 'drafts' && modalDrafts(); as drafts) {
+            <div class="kids-modal__drafts">
+              @for (draft of drafts; track draft.version_label) {
+                <div class="kids-modal__draft card">
+                  <h4>{{ draft.version_label }}</h4>
+                  <div class="kids-modal__body-text">{{ draft.body }}</div>
+                  @if (draft.hashtags.length) {
+                    <p class="kids-modal__tags">{{ draft.hashtags.join(' ') }}</p>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</section>

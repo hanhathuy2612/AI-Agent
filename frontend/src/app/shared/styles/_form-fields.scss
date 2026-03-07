@@ -1,0 +1,99 @@
+// ── Shared form field styles (dùng CSS variables từ :root) ─────────────────
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  &__label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  &__control {
+    background: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.88rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 2px var(--focus-ring);
+    }
+
+    &::placeholder {
+      color: var(--muted-color);
+    }
+  }
+
+  input.form-field__control,
+  select.form-field__control,
+  .form-field__control-wrapper input,
+  .form-field__control-wrapper select {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.88rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 2px var(--focus-ring);
+    }
+
+    option {
+      background: var(--option-bg);
+    }
+  }
+
+  &--error .form-field__control,
+  &--error .form-field__control-wrapper input,
+  &--error .form-field__control-wrapper select {
+    border-color: var(--danger-color);
+  }
+
+  &__hint {
+    font-size: 0.73rem;
+    color: var(--muted-color);
+    line-height: 1.4;
+  }
+
+  &__error {
+    font-size: 0.73rem;
+    color: var(--danger-color);
+  }
+
+  &__required {
+    color: var(--danger-color);
+    margin-left: 2px;
+  }
+
+  &__optional {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--muted-color);
+    margin-left: 0.3rem;
+  }
+}
+
+.form-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}

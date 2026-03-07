@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Callable, Dict, List
 
 from backend.agents.code_agent import CodeAgent
@@ -51,13 +51,13 @@ class AgentRunner:
         status = self._deps.jobs[job_id]
         for key, value in updates.items():
             setattr(status, key, value)
-        status.updated_at = datetime.utcnow()
+        status.updated_at = datetime.now(timezone.utc)
         self._deps.jobs[job_id] = status
 
     def run_job_blocking(self, job_id: str, user_request: str) -> None:
         """Blocking execution of the full agent pipeline for a job."""
 
-        now = datetime.utcnow()
+        now = datetime.now(timezone.utc)
         self._emit(
             AgentEvent(
                 job_id=job_id,
@@ -80,7 +80,7 @@ class AgentRunner:
                     step="planner",
                     phase="started",
                     message="Planner started.",
-                    timestamp=datetime.utcnow(),
+                    timestamp=datetime.now(timezone.utc),
                     payload=None,
                 )
             )
@@ -91,7 +91,7 @@ class AgentRunner:
                     step="planner",
                     phase="finished",
                     message="Planner finished.",
-                    timestamp=datetime.utcnow(),
+                    timestamp=datetime.now(timezone.utc),
                     payload={"tasks": tasks},
                 )
             )
@@ -108,7 +108,7 @@ class AgentRunner:
                             step="code",
                             phase="started",
                             message=f"Code agent running for task: {desc}",
-                            timestamp=datetime.utcnow(),
+                            timestamp=datetime.now(timezone.utc),
                             payload={"task": task},
                         )
                     )
@@ -120,7 +120,7 @@ class AgentRunner:
                             step="code",
                             phase="finished",
                             message="Code agent finished.",
-                            timestamp=datetime.utcnow(),
+                            timestamp=datetime.now(timezone.utc),
                             payload={"snippet": code[:2000]},
                         )
                     )
@@ -134,7 +134,7 @@ class AgentRunner:
                             step="review",
                             phase="started",
                             message="Review agent running.",
-                            timestamp=datetime.utcnow(),
+                            timestamp=datetime.now(timezone.utc),
                             payload={"task": task},
                         )
                     )
@@ -146,7 +146,7 @@ class AgentRunner:
                             step="review",
                             phase="finished",
                             message="Review agent finished.",
-                            timestamp=datetime.utcnow(),
+                            timestamp=datetime.now(timezone.utc),
                             payload={
                                 "approved": review_result["approved"],
                                 "feedback": review_result["feedback"],
@@ -161,7 +161,7 @@ class AgentRunner:
                     step="critic",
                     phase="started",
                     message="Critic agent running.",
-                    timestamp=datetime.utcnow(),
+                    timestamp=datetime.now(timezone.utc),
                     payload=None,
                 )
             )
@@ -175,7 +175,7 @@ class AgentRunner:
                         step="critic",
                         phase="log",
                         message=chunk,
-                        timestamp=datetime.utcnow(),
+                        timestamp=datetime.now(timezone.utc),
                         payload=None,
                     )
                 )
@@ -190,7 +190,7 @@ class AgentRunner:
                     step="critic",
                     phase="finished",
                     message="Critic agent finished.",
-                    timestamp=datetime.utcnow(),
+                    timestamp=datetime.now(timezone.utc),
                     payload={"result_snippet": final[:2000]},
                 )
             )
@@ -202,7 +202,7 @@ class AgentRunner:
                     step="job",
                     phase="finished",
                     message="Job finished successfully.",
-                    timestamp=datetime.utcnow(),
+                    timestamp=datetime.now(timezone.utc),
                     payload=None,
                 )
             )
@@ -216,7 +216,7 @@ class AgentRunner:
                     step="job",
                     phase="error",
                     message=msg,
-                    timestamp=datetime.utcnow(),
+                    timestamp=datetime.now(timezone.utc),
                     payload=None,
                 )
             )

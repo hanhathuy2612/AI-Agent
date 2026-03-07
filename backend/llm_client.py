@@ -4,7 +4,7 @@ import time
 import requests
 
 API_URL = "http://localhost:1234/v1/chat/completions"
-MODEL = "qwen2.5-coder-7b-instruct"
+MODEL = "qwen2.5-14b-instruct-1m"
 
 
 def call_llm(system_prompt: str, user_prompt: str) -> str:
@@ -38,7 +38,9 @@ def call_llm(system_prompt: str, user_prompt: str) -> str:
         raise
     except Exception as exc:
         elapsed = time.time() - start
-        print(f"    ❌ LLM call failed after {elapsed:.1f}s: {type(exc).__name__}: {exc}")
+        print(
+            f"    ❌ LLM call failed after {elapsed:.1f}s: {type(exc).__name__}: {exc}"
+        )
         raise
 
 
@@ -110,5 +112,7 @@ def call_llm_stream(system_prompt: str, user_prompt: str):
         raise
     except Exception as exc:
         elapsed = time.time() - start
-        print(f"    ❌ LLM stream failed after {elapsed:.1f}s: {type(exc).__name__}: {exc}")
+        print(
+            f"    ❌ LLM stream failed after {elapsed:.1f}s: {type(exc).__name__}: {exc}"
+        )
         raise

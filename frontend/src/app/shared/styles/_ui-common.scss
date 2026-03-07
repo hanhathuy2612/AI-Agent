@@ -1,0 +1,244 @@
+// ── Spinner ─────────────────────────────────────────────────────────────────
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 2px solid var(--spinner-track);
+  border-top-color: var(--spinner-track-dark);
+  animation: ui-spin 0.7s linear infinite;
+  vertical-align: middle;
+
+  &--lg {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-color: var(--spinner-accent-border);
+    border-top-color: var(--accent-color);
+  }
+}
+
+// ── Loading state (card) ───────────────────────────────────────────────────
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+
+  &__step {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin: 0;
+    min-height: 1.5em;
+    transition: opacity 0.3s;
+  }
+
+  &__sub {
+    font-size: 0.82rem;
+    color: var(--muted-color);
+    margin: 0;
+  }
+}
+
+@keyframes ui-bounce {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.55);
+    opacity: 0.3;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.loading-dots {
+  display: flex;
+  gap: 0.4rem;
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    animation: ui-bounce 1.3s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  }
+}
+
+// ── Empty state ─────────────────────────────────────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  color: var(--muted-color);
+  font-size: 0.9rem;
+
+  &__icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    filter: grayscale(0.3);
+  }
+
+  &__sub {
+    font-size: 0.82rem;
+    margin: 0;
+
+    strong {
+      color: var(--accent-color);
+    }
+  }
+}
+
+// ── Error card ──────────────────────────────────────────────────────────────
+.error-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid var(--danger-border-subtle) !important;
+  background: var(--danger-bg-subtle) !important;
+  border-radius: 0.75rem;
+
+  &__icon {
+    font-size: 2rem;
+  }
+
+  &__msg {
+    font-size: 0.88rem;
+    color: var(--danger-msg-color);
+    max-width: 400px;
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+// Retry / danger actions: use .btn.btn--danger (see _buttons.scss)
+
+// ── Filter bar ───────────────────────────────────────────────────────────────
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+
+  &__label {
+    font-size: 0.75rem;
+    color: var(--muted-color);
+    white-space: nowrap;
+  }
+
+  &__btn {
+    padding: 0.18rem 0.65rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    font-size: 0.72rem;
+    color: var(--muted-color);
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      color 0.15s,
+      background 0.15s;
+
+    &:hover {
+      border-color: var(--accent-border-hover);
+      color: var(--accent-color);
+    }
+
+    &--active {
+      background: var(--accent-bg-subtle);
+      border-color: var(--accent-border-active);
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+  }
+}
+
+// ── Type badges (content type, status, etc.) ──────────────────────────────────
+.type-badge {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+
+  &--blue {
+    background: var(--badge-blue-bg);
+    color: var(--badge-blue-fg);
+    border-color: var(--badge-blue-border);
+  }
+  &--purple {
+    background: var(--badge-purple-bg);
+    color: var(--badge-purple-fg);
+    border-color: var(--badge-purple-border);
+  }
+  &--orange {
+    background: var(--badge-orange-bg);
+    color: var(--badge-orange-fg);
+    border-color: var(--badge-orange-border);
+  }
+  &--green {
+    background: var(--badge-green-bg);
+    color: var(--badge-green-fg);
+    border-color: var(--badge-green-border);
+  }
+  &--teal {
+    background: var(--badge-teal-bg);
+    color: var(--badge-teal-fg);
+    border-color: var(--badge-teal-border);
+  }
+  &--pink {
+    background: var(--badge-pink-bg);
+    color: var(--badge-pink-fg);
+    border-color: var(--badge-pink-border);
+  }
+  &--default {
+    background: var(--badge-default-bg);
+    color: var(--badge-default-fg);
+    border-color: var(--badge-default-border);
+  }
+}
+
+// ── Section title + count badge ───────────────────────────────────────────────
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.85rem;
+}
+
+.count-badge {
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: var(--accent-bg-subtle);
+  color: var(--accent-color);
+  border: 1px solid var(--accent-border-subtle);
+  padding: 0.1rem 0.5rem;
+  border-radius: 9999px;
+}

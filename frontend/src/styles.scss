@@ -1,3 +1,6 @@
+// Shared component styles (form fields, loading, empty, error, filter bar, badges) – must be first
+@use './app/shared/styles/index';
+
 /* Global theme for AI Agent UI */
 
 html,
@@ -16,18 +19,97 @@ body {
     Helvetica,
     Arial,
     sans-serif;
-  background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
-  color: #e5e7eb;
+  background: radial-gradient(
+    circle at top,
+    var(--bg-gradient-start) 0,
+    var(--bg-gradient-mid) 45%,
+    var(--bg-gradient-end) 100%
+  );
+  color: var(--text-color);
 }
 
 :root {
-  --panel-color: rgba(15, 23, 42, 0.95);
-  --border-color: #1f2937;
+  /* Base */
   --text-color: #e5e7eb;
   --muted-color: #9ca3af;
-  --danger-color: #f87171;
+  --border-color: #1f2937;
+  --panel-color: rgba(15, 23, 42, 0.95);
+  --surface-color: rgba(2, 6, 23, 0.8);
+  --bg-gradient-start: #0f172a;
+  --bg-gradient-mid: #020617;
+  --bg-gradient-end: #000000;
+
+  /* Accent */
   --accent-color: #38bdf8;
   --accent-soft: #22c55e;
+  --accent-border-subtle: rgba(56, 189, 248, 0.25);
+  --accent-bg-subtle: rgba(56, 189, 248, 0.12);
+  --accent-border-hover: rgba(56, 189, 248, 0.4);
+  --accent-border-strong: rgba(56, 189, 248, 0.6);
+  --accent-border-active: rgba(56, 189, 248, 0.5);
+  --accent-pillar-border: rgba(56, 189, 248, 0.3);
+  --focus-ring: rgba(56, 189, 248, 0.15);
+
+  /* Danger */
+  --danger-color: #f87171;
+  --danger-msg-color: #fca5a5;
+  --danger-border-subtle: rgba(248, 113, 113, 0.35);
+  --danger-bg-subtle: rgba(127, 29, 29, 0.12);
+  --danger-bg-hover: rgba(248, 113, 113, 0.25);
+  --danger-bg-retry: rgba(248, 113, 113, 0.15);
+
+  /* Surfaces & options */
+  --option-bg: #0f172a;
+  --surface-overlay: rgba(15, 23, 42, 0.6);
+  --surface-deep: rgba(2, 6, 23, 0.5);
+  --surface-table-head: rgba(15, 23, 42, 0.9);
+  --surface-hover: rgba(255, 255, 255, 0.03);
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --shadow-strong: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  /* Spinner */
+  --spinner-track: rgba(11, 17, 32, 0.4);
+  --spinner-track-dark: #0b1120;
+  --spinner-accent-border: rgba(56, 189, 248, 0.2);
+
+  /* Type badges (semantic colors) */
+  --badge-blue-bg: rgba(29, 78, 216, 0.18);
+  --badge-blue-fg: #93c5fd;
+  --badge-blue-border: rgba(29, 78, 216, 0.3);
+  --badge-purple-bg: rgba(124, 58, 237, 0.18);
+  --badge-purple-fg: #c4b5fd;
+  --badge-purple-border: rgba(124, 58, 237, 0.3);
+  --badge-orange-bg: rgba(194, 65, 12, 0.18);
+  --badge-orange-fg: #fdba74;
+  --badge-orange-border: rgba(194, 65, 12, 0.3);
+  --badge-green-bg: rgba(22, 163, 74, 0.18);
+  --badge-green-fg: #86efac;
+  --badge-green-border: rgba(22, 163, 74, 0.3);
+  --badge-teal-bg: rgba(15, 118, 110, 0.18);
+  --badge-teal-fg: #5eead4;
+  --badge-teal-border: rgba(15, 118, 110, 0.3);
+  --badge-pink-bg: rgba(190, 24, 93, 0.18);
+  --badge-pink-fg: #f9a8d4;
+  --badge-pink-border: rgba(190, 24, 93, 0.3);
+  --badge-default-bg: rgba(71, 85, 105, 0.18);
+  --badge-default-fg: #cbd5e1;
+  --badge-default-border: rgba(71, 85, 105, 0.3);
+
+  /* Misc */
+  --angle-badge-bg: rgba(255, 255, 255, 0.06);
+  --angle-badge-fg: #cbd5e1;
+
+  /* Card & shell */
+  --card-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --on-accent-color: #0b1120;
+
+  /* Event step borders (shell) */
+  --event-planner-border: #60a5fa;
+  --event-code-border: #4ade80;
+  --event-review-border: #fbbf24;
+  --event-critic-border: #a855f7;
+  --event-error-bg-start: #1f2937;
+  --event-error-bg-end: #450a0a;
 }
 
 *,

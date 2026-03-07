@@ -1,0 +1,78 @@
+// ── Button base + variants (dùng class .btn, không style trực tiếp button) ─────
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: opacity 0.15s, background-color 0.15s, border-color 0.15s, color 0.15s;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
+}
+
+// Primary – CTA chính (gradient accent)
+.btn--primary {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-soft));
+  color: var(--on-accent-color);
+
+  &:hover:not(:disabled) {
+    opacity: 0.95;
+    filter: brightness(1.05);
+  }
+}
+
+// Secondary – outline, ít nổi bật
+.btn--secondary {
+  background: transparent;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-border-subtle);
+
+  &:hover:not(:disabled) {
+    background: var(--accent-bg-subtle);
+    border-color: var(--accent-border-hover);
+  }
+}
+
+// Danger – hành động cảnh báo (retry, xóa, hủy)
+.btn--danger {
+  background: var(--danger-bg-retry);
+  color: var(--danger-color);
+  border: 1px solid var(--danger-color);
+
+  &:hover:not(:disabled) {
+    background: var(--danger-bg-hover);
+  }
+}
+
+// Ghost – rất nhẹ, trên nền tối
+.btn--ghost {
+  background: transparent;
+  color: var(--muted-color);
+  border: 1px solid var(--border-color);
+
+  &:hover:not(:disabled) {
+    background: var(--surface-hover);
+    color: var(--text-color);
+    border-color: var(--accent-border-hover);
+  }
+}
+
+// Small – dùng cho filter, tag
+.btn--sm {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8125rem;
+}

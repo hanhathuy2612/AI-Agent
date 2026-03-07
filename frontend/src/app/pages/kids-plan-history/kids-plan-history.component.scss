@@ -1,0 +1,92 @@
+.history {
+  margin-top: 0.5rem;
+
+  &__header {
+    margin-bottom: 1.25rem;
+
+    h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      color: var(--muted-color);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  &__body {
+    max-width: 720px;
+  }
+
+  &__loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2rem;
+    color: var(--muted-color);
+    font-size: 0.9rem;
+  }
+
+  &__list {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+
+    th,
+    td {
+      padding: 0.6rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: var(--surface-table-head);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-color);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--surface-hover);
+    }
+  }
+
+  &__title {
+    font-weight: 500;
+  }
+
+  &__date {
+    color: var(--muted-color);
+    white-space: nowrap;
+  }
+
+  &__col-actions {
+    width: 1%;
+    white-space: nowrap;
+  }
+
+  &__actions-cell {
+    white-space: nowrap;
+  }
+}

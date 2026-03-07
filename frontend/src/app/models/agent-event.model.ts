@@ -9,4 +9,3 @@ export interface AgentEvent {
   timestamp: string;
   payload?: Record<string, unknown> | null;
 }
-
